@@ -1,3 +1,16 @@
-/* Shared design tokens + reset for all pages */
-:root{--red:#e01a1a;--red-dark:#a01010;--red-glow:rgba(224,26,26,0.3);--black:#080808;--black2:#111111;--black3:#1a1a1a;--black4:#222222;--white:#f0f0f0;--grey:#888;--grey2:#555;}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+/* DEADSHOT — Carbon / Copper · gemeinsame Design-Tokens (alle Seiten) */
+:root{
+  --obsidian:#101010; --graphite:#25272A; --bone:#E9E0D2; --copper:#A96848; --steel:#777773; --umber:#30251F;
+  --line:rgba(233,224,210,.12);
+  --foil:linear-gradient(100deg,#7d4a31,#A96848 40%,#c58b68 55%,#A96848 70%,#7d4a31);
+  --display:'Big Shoulders Display','Anton','Arial Narrow',Impact,sans-serif;
+  --sans:'Instrument Sans','Helvetica Neue',Arial,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --pad:clamp(20px,4.5vw,72px);
+
+  /* Kompatibilitaet: bisherige Variablennamen (admin.css, success.css) zeigen jetzt auf die neue Palette */
+  --red:var(--copper); --red-dark:#8a5238; --red-glow:rgba(169,104,72,.3);
+  --black:var(--obsidian); --black2:#17181a; --black3:var(--graphite); --black4:#34363a;
+  --white:var(--bone); --grey:rgba(233,224,210,.62); --grey2:var(--steel);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}

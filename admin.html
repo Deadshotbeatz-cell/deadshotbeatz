@@ -470,6 +470,169 @@ function showToast(msg, type) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { t.className = 'toast'; }, 2800);
 }
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SOUND KITS  (neu – nutzt dieselbe Auth, dieselbe Firestore-Instanz und denselben R2-Worker wie die Beats)
+// Collection: "soundkits"  ·  Beats-Code oben bleibt unveraendert.
+// ═══════════════════════════════════════════════════════════════════════════
+const KIT_LIMITS = {
+  'kit-cover':   { max: 8*1024*1024,  exts: ['jpg','jpeg','png','webp'], label: 'Cover' },
+  'kit-archive': { max: 95*1024*1024, exts: ['zip'],                      label: 'ZIP-Archiv' }
+};
+let kits = [];
+let kitUpload = {};      // { 'kit-cover': {key,url}, 'kit-archive': {key,url} }
+let kitDeleteId = null;
+const IS_LIVE_HOST = ['deadshotbeats.com','www.deadshotbeats.com'].includes(location.hostname);
+if (!IS_LIVE_HOST) document.getElementById('env-note').hidden = false;
+
+window.showAdminTab = function(tab) {
+  document.getElementById('tab-beats').hidden = tab !== 'beats';
+  document.getElementById('tab-kits').hidden  = tab !== 'kits';
+  document.getElementById('tabbtn-beats').classList.toggle('active', tab === 'beats');
+  document.getElementById('tabbtn-kits').classList.toggle('active', tab === 'kits');
+  if (tab === 'kits') loadKits();
+};
+
+async function loadKits() {
+  try {
+    const snap = await getDocs(collection(db, 'soundkits'));
+    kits = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a,b) => (b.updatedAt||0) - (a.updatedAt||0));
+  } catch(e) {
+    showToast('Sound Kits konnten nicht geladen werden: ' + e.message + ' (Firestore-Regeln für "soundkits" gesetzt?)', 'error');
+  }
+  renderKits();
+}
+
+function renderKits() {
+  const pub = kits.filter(k => k.status === 'published').length;
+  document.getElementById('kit-stats').innerHTML = `
+    <div class="stat-card"><div class="stat-card-num">${kits.length}</div><div class="stat-card-label">Kits gesamt</div></div>
+    <div class="stat-card"><div class="stat-card-num">${pub}</div><div class="stat-card-label">Veröffentlicht</div></div>
+    <div class="stat-card"><div class="stat-card-num">${kits.length - pub}</div><div class="stat-card-label">Entwürfe</div></div>`;
+  document.getElementById('kit-tbody').innerHTML = kits.length ? kits.map(k => `<tr>
+    <td>${k.coverUrl ? `<img src="${escHtml(k.coverUrl)}" alt="" style="width:44px;height:44px;object-fit:cover;display:block;">` : '<div style="width:44px;height:44px;background:var(--black4);"></div>'}</td>
+    <td><div class="display-text">${escHtml(k.name)}</div></td>
+    <td><span class="kit-status ${k.status === 'published' ? 'pub' : 'draft'}">${k.status === 'published' ? 'Veröffentlicht' : 'Entwurf'}</span></td>
+    <td><span style="font-family:'Bebas Neue',sans-serif;font-size:18px;">${escHtml(k.price)}€</span></td>
+    <td><span class="display-meta">${k.sampleCount || '—'}</span></td>
+    <td class="td-file">${escHtml((k.categories||[]).join(', ') || '—')}</td>
+    <td class="td-file">${k.archiveFile ? '✓ ZIP' : '✕ ZIP'} · ${k.coverFile ? '✓ Cover' : '✕ Cover'}</td>
+    <td><div class="action-cell">
+      <button class="btn-edit" onclick="window.openKitModal('${k.id}')">Bearbeiten</button>
+      <button class="btn-edit" onclick="window.toggleKitStatus('${k.id}')">${k.status === 'published' ? 'Zurückziehen' : 'Veröffentlichen'}</button>
+      <button class="btn-delete" onclick="window.openKitConfirm('${k.id}')" title="Löschen">🗑</button>
+    </div></td></tr>`).join('')
+    : '<tr><td colspan="8" style="text-align:center;color:var(--grey);padding:28px;">Noch keine Sound Kits angelegt.</td></tr>';
+}
+
+window.openKitModal = function(id) {
+  const k = id ? kits.find(x => x.id === id) : null;
+  kitUpload = {};
+  document.getElementById('kit-modal-title').textContent = k ? 'SOUND KIT BEARBEITEN' : 'NEUES SOUND KIT';
+  document.getElementById('kit-id').value       = k ? k.id : '';
+  document.getElementById('kit-name').value     = k ? k.name : '';
+  document.getElementById('kit-desc').value     = k ? (k.description || '') : '';
+  document.getElementById('kit-price').value    = k ? k.price : '';
+  document.getElementById('kit-samples').value  = k ? (k.sampleCount || '') : '';
+  document.getElementById('kit-cats').value     = k ? (k.categories || []).join(', ') : '';
+  document.getElementById('kit-tags').value     = k ? (k.tags || []).join(', ') : '';
+  document.getElementById('kit-status').value   = k ? k.status : 'draft';
+  document.getElementById('kit-cover-name').textContent = k && k.coverFile   ? 'Aktuell: ' + k.coverFile   : 'Kein Cover ausgewählt';
+  document.getElementById('kit-zip-name').textContent   = k && k.archiveFile ? 'Aktuell: ' + k.archiveFile : 'Keine ZIP-Datei ausgewählt';
+  document.getElementById('kit-cover-status').innerHTML = '';
+  document.getElementById('kit-zip-status').innerHTML = '';
+  document.getElementById('kit-cover-input').value = '';
+  document.getElementById('kit-zip-input').value = '';
+  document.getElementById('kit-modal').classList.add('open');
+  document.getElementById('kit-name').focus();
+};
+window.closeKitModal = () => document.getElementById('kit-modal').classList.remove('open');
+
+// Datei waehlen -> clientseitig pruefen (Typ + Groesse) -> Upload zum Worker (der erneut serverseitig prueft)
+window.handleKitFile = async function(input, kind) {
+  const file = input.files[0]; if (!file) return;
+  const lim = KIT_LIMITS[kind];
+  const ext = file.name.split('.').pop().toLowerCase();
+  const statusEl = document.getElementById(kind === 'kit-cover' ? 'kit-cover-status' : 'kit-zip-status');
+  const nameEl   = document.getElementById(kind === 'kit-cover' ? 'kit-cover-name'   : 'kit-zip-name');
+  if (!lim.exts.includes(ext)) { statusEl.innerHTML = `<span class="upload-error">✕ ${lim.label}: nur ${lim.exts.join(', ').toUpperCase()} erlaubt</span>`; input.value = ''; return; }
+  if (file.size > lim.max)     { statusEl.innerHTML = `<span class="upload-error">✕ ${lim.label}: zu groß (${(file.size/1048576).toFixed(1)} MB, max. ${Math.round(lim.max/1048576)} MB)</span>`; input.value = ''; return; }
+  nameEl.textContent = file.name;
+  statusEl.innerHTML = '<span class="upload-progress">⏳ Upload läuft...</span>';
+  try {
+    const token = await auth.currentUser.getIdToken();
+    const fd = new FormData();
+    fd.append('file', file); fd.append('filename', file.name); fd.append('kind', kind);
+    const res = await fetch(R2_UPLOAD_WORKER, { method: 'POST', headers: { Authorization: 'Bearer ' + token }, body: fd });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || ('Server antwortete mit ' + res.status));
+    kitUpload[kind] = { key: data.filename, url: data.url };
+    statusEl.innerHTML = `<span class="upload-ok">✓ Hochgeladen: ${escHtml(data.filename)}</span>`;
+  } catch(e) {
+    delete kitUpload[kind];
+    statusEl.innerHTML = `<span class="upload-error">✕ ${escHtml(e.message)}${/Failed to fetch/i.test(e.message) ? ' – Worker v2 deployed und R2_UPLOAD_WORKER gesetzt?' : ''}</span>`;
+  }
+};
+
+const splitList = s => s.split(',').map(x => x.trim()).filter(Boolean).slice(0, 20);
+
+window.saveKit = async function() {
+  const id = document.getElementById('kit-id').value;
+  const old = id ? kits.find(k => k.id === id) : null;
+  const name = document.getElementById('kit-name').value.trim();
+  const price = parseInt(document.getElementById('kit-price').value, 10);
+  const status = document.getElementById('kit-status').value;
+  if (!name)                          return showToast('Produktname ist Pflicht', '');
+  if (!(price > 0 && price <= 999))   return showToast('Preis muss zwischen 1 und 999 € liegen', '');
+  const archiveFile = kitUpload['kit-archive']?.key || old?.archiveFile || '';
+  const coverFile   = kitUpload['kit-cover']?.key   || old?.coverFile   || '';
+  if (status === 'published' && !archiveFile) return showToast('Zum Veröffentlichen ist eine ZIP-Datei nötig', '');
+  const ref = id ? doc(db, 'soundkits', id) : doc(collection(db, 'soundkits'));
+  const data = {
+    id: ref.id, name, price,
+    description: document.getElementById('kit-desc').value.trim(),
+    sampleCount: parseInt(document.getElementById('kit-samples').value, 10) || 0,
+    categories: splitList(document.getElementById('kit-cats').value),
+    tags: splitList(document.getElementById('kit-tags').value),
+    coverFile, coverUrl: kitUpload['kit-cover']?.url || old?.coverUrl || '',
+    archiveFile, status,
+    createdAt: old?.createdAt || Date.now(), updatedAt: Date.now()
+  };
+  const btn = document.getElementById('kit-save-btn'); btn.disabled = true;
+  try {
+    await setDoc(ref, data);
+    window.closeKitModal(); await loadKits();
+    showToast(status === 'published' ? '✓ Sound Kit veröffentlicht' : '✓ Sound Kit als Entwurf gespeichert', 'success');
+  } catch(e) { showToast('Fehler beim Speichern: ' + e.message, 'error'); }
+  btn.disabled = false;
+};
+
+window.toggleKitStatus = async function(id) {
+  const k = kits.find(x => x.id === id); if (!k) return;
+  const next = k.status === 'published' ? 'draft' : 'published';
+  if (next === 'published' && !k.archiveFile) return showToast('Zum Veröffentlichen ist eine ZIP-Datei nötig', '');
+  try { await setDoc(doc(db, 'soundkits', id), { ...k, status: next, updatedAt: Date.now() }); await loadKits(); showToast(next === 'published' ? '✓ Veröffentlicht' : 'Zurückgezogen (Entwurf)', 'success'); }
+  catch(e) { showToast('Fehler: ' + e.message, 'error'); }
+};
+
+window.openKitConfirm = function(id) {
+  kitDeleteId = id; const k = kits.find(x => x.id === id);
+  document.getElementById('kit-confirm-text').textContent = `"${k?.name}" und die zugehörigen Dateien (Cover, ZIP) werden endgültig gelöscht.`;
+  document.getElementById('kit-confirm').classList.add('open');
+};
+window.closeKitConfirm = () => { document.getElementById('kit-confirm').classList.remove('open'); kitDeleteId = null; };
+window.confirmKitDelete = async function() {
+  const k = kits.find(x => x.id === kitDeleteId); if (!k) return;
+  try {
+    const token = await auth.currentUser.getIdToken();
+    for (const key of [k.coverFile, k.archiveFile].filter(Boolean)) {
+      // best effort: Dateien im R2-Bucket entfernen (Worker v2 /delete, nur kits/…)
+      await fetch(R2_UPLOAD_WORKER.replace(/\/upload$/, '/delete'), { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify({ key }) }).catch(() => {});
+    }
+    await deleteDoc(doc(db, 'soundkits', k.id));
+    kits = kits.filter(x => x.id !== k.id); window.closeKitConfirm(); renderKits(); showToast('Sound Kit gelöscht', '');
+  } catch(e) { showToast('Fehler beim Löschen: ' + e.message, 'error'); }
+};
 </script>
 
 <link rel="stylesheet" href="style.css">
@@ -521,6 +684,13 @@ function showToast(msg, type) {
       <span style="color:var(--grey2);font-size:11px;margin-top:4px;display:block;">→ Dieses Banner nach der Einrichtung aus dem HTML entfernen</span>
     </div>
 
+    <div class="admin-tabs">
+      <button class="admin-tab active" id="tabbtn-beats" onclick="window.showAdminTab('beats')">Beats &amp; Lizenzen</button>
+      <button class="admin-tab" id="tabbtn-kits" onclick="window.showAdminTab('kits')">Sound Kits</button>
+    </div>
+    <div class="env-note" id="env-note" hidden>Preview-Admin: verbunden mit der LIVE-Datenbank. Änderungen an Beats und Lizenzen wirken sofort auf der Live-Seite.</div>
+
+    <div id="tab-beats">
     <div class="stats-bar" id="stats-bar"></div>
     <div class="toolbar">
       <div class="toolbar-title">BEATS VERWALTEN</div>
@@ -550,6 +720,83 @@ function showToast(msg, type) {
           <tbody id="license-tbody"></tbody>
         </table>
       </div>
+    </div>
+    </div><!-- /tab-beats -->
+
+    <!-- SOUND KITS (eigener Bereich, getrennt von den Beats) -->
+    <div id="tab-kits" hidden>
+      <div class="stats-bar" id="kit-stats"></div>
+      <div class="toolbar">
+        <div class="toolbar-title">SOUND KITS VERWALTEN</div>
+        <div class="toolbar-actions"><button class="btn-add" onclick="window.openKitModal()">+ Neues Sound Kit</button></div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="beat-table">
+          <thead><tr><th>Cover</th><th>Name</th><th>Status</th><th>Preis</th><th>Samples</th><th>Kategorien</th><th>Dateien</th><th>Aktionen</th></tr></thead>
+          <tbody id="kit-tbody"><tr><td colspan="8" style="text-align:center;color:var(--grey);padding:28px;">Noch keine Sound Kits angelegt.</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KIT MODAL -->
+<div class="modal-overlay" id="kit-modal" onclick="if(event.target===this)window.closeKitModal()">
+  <div class="modal" style="max-width:640px;">
+    <button class="modal-close" onclick="window.closeKitModal()">✕</button>
+    <div class="modal-title" id="kit-modal-title">NEUES SOUND KIT</div>
+    <input type="hidden" id="kit-id">
+    <div class="form-group">
+      <label class="form-label">Produktname *</label>
+      <input class="form-input" id="kit-name" maxlength="80" placeholder="z. B. Carbon Drums Vol. 1">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Beschreibung</label>
+      <textarea class="form-input" id="kit-desc" rows="4" maxlength="1200" style="resize:vertical;" placeholder="Was ist im Kit enthalten?"></textarea>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Preis (€) *</label><input class="form-input" id="kit-price" type="number" min="1" max="999" step="1" placeholder="29"></div>
+      <div class="form-group"><label class="form-label">Anzahl Samples</label><input class="form-input" id="kit-samples" type="number" min="0" max="99999" step="1" placeholder="120"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Kategorien (Komma getrennt)</label><input class="form-input" id="kit-cats" placeholder="Drums, Loops, One-Shots"></div>
+      <div class="form-group"><label class="form-label">Tags (Komma getrennt)</label><input class="form-input" id="kit-tags" placeholder="dark, trap, 808"></div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Cover (JPG / PNG / WEBP, max. 8 MB)</label>
+      <div class="upload-zone">
+        <input type="file" id="kit-cover-input" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" onchange="window.handleKitFile(this,'kit-cover')">
+        <div class="upload-icon">🖼</div><div class="upload-hint">Cover hierher ziehen oder <strong>klicken</strong></div>
+      </div>
+      <div class="upload-filename" id="kit-cover-name">Kein Cover ausgewählt</div><div class="upload-status" id="kit-cover-status"></div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Download-Archiv (ZIP, max. 95 MB)</label>
+      <div class="upload-zone">
+        <input type="file" id="kit-zip-input" accept=".zip,application/zip" onchange="window.handleKitFile(this,'kit-archive')">
+        <div class="upload-icon">📦</div><div class="upload-hint">ZIP hierher ziehen oder <strong>klicken</strong></div>
+      </div>
+      <div class="upload-filename" id="kit-zip-name">Keine ZIP-Datei ausgewählt</div><div class="upload-status" id="kit-zip-status"></div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Status</label>
+      <select class="form-input" id="kit-status">
+        <option value="draft">Entwurf (nicht sichtbar auf der Website)</option>
+        <option value="published">Veröffentlicht (sichtbar auf der Website)</option>
+      </select>
+    </div>
+    <button class="btn-submit" id="kit-save-btn" onclick="window.saveKit()">Sound Kit speichern →</button>
+  </div>
+</div>
+
+<!-- KIT DELETE CONFIRM -->
+<div class="modal-overlay" id="kit-confirm" onclick="if(event.target===this)window.closeKitConfirm()">
+  <div class="modal" style="max-width:420px;">
+    <div class="modal-title" style="font-size:26px;">SOUND KIT LÖSCHEN?</div>
+    <p id="kit-confirm-text" style="color:var(--grey);font-size:14px;margin-bottom:24px;"></p>
+    <div style="display:flex;gap:10px;">
+      <button class="btn-confirm-del" onclick="window.confirmKitDelete()">Endgültig löschen</button>
+      <button class="btn-confirm-cancel" onclick="window.closeKitConfirm()">Abbrechen</button>
     </div>
   </div>
 </div>

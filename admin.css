@@ -143,3 +143,13 @@
   .setup-banner { background: rgba(224,26,26,0.08); border: 1px solid rgba(224,26,26,0.3); padding: 16px 20px; margin-bottom: 24px; font-size: 13px; color: var(--grey); line-height: 1.7; }
   .setup-banner strong { color: var(--red); display: block; margin-bottom: 4px; font-family: 'Barlow Condensed', sans-serif; letter-spacing: 1px; font-size: 14px; }
   .setup-banner code { background: var(--black); padding: 1px 6px; font-size: 12px; color: var(--white); }
+
+/* ---- Sound-Kit-Verwaltung ---- */
+.admin-tabs{display:flex;gap:6px;margin-bottom:24px;border-bottom:1px solid var(--black4)}
+.admin-tab{background:none;border:0;border-bottom:2px solid transparent;color:var(--grey);padding:12px 22px;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.admin-tab:hover{color:var(--white)}
+.admin-tab.active{color:var(--white);border-bottom-color:var(--red)}
+.env-note{background:rgba(169,104,72,.1);border:1px solid var(--red);color:var(--white);padding:10px 14px;font-size:12px;margin-bottom:20px}
+.kit-status{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;border:1px solid}
+.kit-status.pub{color:var(--green-light);border-color:var(--green-light)}
+.kit-status.draft{color:var(--grey);border-color:var(--grey2)}

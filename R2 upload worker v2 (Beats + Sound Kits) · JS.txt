@@ -1,0 +1,180 @@
+/**
+ * DEADSHOT BEATS – Cloudflare Worker v2: R2 Upload fuer Beats UND Sound Kits
+ *
+ * NEU gegenueber v1:
+ *  - Beats-Upload verhaelt sich unveraendert (nur MP3/WAV, gleicher Dateiname, gleiche URL-Antwort).
+ *  - Sound Kits: Cover (JPG/PNG/WEBP) und Archiv (ZIP) mit serverseitiger Pruefung
+ *    von Dateityp, Dateigroesse und Dateiinhalt (Magic Bytes).
+ *  - Kit-Uploads und Kit-Loeschen verlangen ein gueltiges Firebase-Login-Token
+ *    (nur deine Admin-E-Mail). Beats-Upload kann optional ebenfalls geschuetzt werden.
+ *
+ * Deploy (ERST nach Freigabe, bestehenden Worker nicht ueberschreiben, besser als NEUEN Worker anlegen):
+ *  1. Cloudflare Dashboard -> Workers & Pages -> Create Worker -> diesen Code einfuegen
+ *  2. Settings -> Bindings: R2 Bucket  BEATS_BUCKET  -> dein bestehender Bucket
+ *  3. Settings -> Variables:
+ *       FIREBASE_PROJECT_ID = deadshot-beats
+ *       ADMIN_EMAILS        = deine-admin-mail@example.com   (mehrere mit Komma)
+ *       ALLOWED_ORIGINS     = https://deadshotbeats.com,https://<deine-preview>.vercel.app   (optional)
+ *       REQUIRE_AUTH_FOR_BEATS = true    (optional, schuetzt auch den Beat-Upload)
+ *  4. Worker-URL in admin.html bei R2_UPLOAD_WORKER eintragen (Endung /upload)
+ *
+ * Hinweis Limits: Ein Worker nimmt je nach Cloudflare-Plan nur 100 MB (Free/Pro) bis 500 MB
+ * pro Request an. Sehr grosse Kit-ZIPs brauchen spaeter einen Multipart-Upload (siehe Konzept).
+ */
+
+const MAX = {
+  beat:        100 * 1024 * 1024,  // MP3/WAV
+  'kit-cover':   8 * 1024 * 1024,  // Cover
+  'kit-archive': 95 * 1024 * 1024  // ZIP (Request-Limit des Plans beachten)
+};
+const PUBLIC_BASE = 'https://pub-3a53df11fb5549bd97511bdef51a3c33.r2.dev/';
+
+export default {
+  async fetch(request, env) {
+    const cors = corsHeaders(request, env);
+    if (request.method === 'OPTIONS') return new Response(null, { headers: cors });
+    const url = new URL(request.url);
+
+    try {
+      // ── POST /upload ────────────────────────────────────────────────
+      if (request.method === 'POST' && url.pathname === '/upload') {
+        const form = await request.formData();
+        const file = form.get('file');
+        if (!file || typeof file === 'string') return json({ error: 'Keine Datei gefunden' }, 400, cors);
+
+        const kind = (form.get('kind') || 'beat').toString();   // beat | kit-cover | kit-archive
+        if (!MAX[kind]) return json({ error: 'Unbekannter Upload-Typ' }, 400, cors);
+
+        // Auth: Kits immer, Beats optional
+        if (kind !== 'beat' || env.REQUIRE_AUTH_FOR_BEATS === 'true') {
+          const who = await requireAdmin(request, env);
+          if (!who) return json({ error: 'Nicht autorisiert' }, 401, cors);
+        }
+
+        if (file.size > MAX[kind]) return json({ error: `Datei zu gross (max. ${Math.round(MAX[kind]/1048576)} MB)` }, 413, cors);
+        if (file.size === 0) return json({ error: 'Datei ist leer' }, 400, cors);
+
+        const originalName = (form.get('filename') || file.name || '').toString();
+        const ext = originalName.split('.').pop().toLowerCase();
+        const head = new Uint8Array(await file.slice(0, 16).arrayBuffer());
+
+        let key, contentType, disposition;
+
+        if (kind === 'beat') {
+          if (!['mp3', 'wav'].includes(ext)) return json({ error: 'Nur MP3 und WAV erlaubt' }, 400, cors);
+          key = originalName;                                   // wie v1: Originalname
+          contentType = ext === 'mp3' ? 'audio/mpeg' : 'audio/wav';
+          disposition = `attachment; filename="${key}"`;
+        } else if (kind === 'kit-cover') {
+          const type = sniffImage(head);
+          if (!type || !['jpg', 'jpeg', 'png', 'webp'].includes(ext)) return json({ error: 'Cover muss JPG, PNG oder WEBP sein' }, 400, cors);
+          key = `kits/covers/${safeName(originalName)}`;
+          contentType = type;
+          disposition = 'inline';
+        } else { // kit-archive
+          const isZip = head[0] === 0x50 && head[1] === 0x4b && (head[2] === 0x03 || head[2] === 0x05);
+          if (ext !== 'zip' || !isZip) return json({ error: 'Archiv muss eine gueltige ZIP-Datei sein' }, 400, cors);
+          key = `kits/archives/${safeName(originalName)}`;
+          contentType = 'application/zip';
+          disposition = `attachment; filename="${safeName(originalName)}"`;
+        }
+
+        // bestehende Dateien nie stillschweigend ueberschreiben (nur bei Kits)
+        if (kind !== 'beat') {
+          const exists = await env.BEATS_BUCKET.head(key);
+          if (exists) key = key.replace(/(\.[a-z0-9]+)$/i, `-${Date.now()}$1`);
+        }
+
+        await env.BEATS_BUCKET.put(key, file.stream(), {
+          httpMetadata: { contentType, contentDisposition: disposition }
+        });
+
+        return json({
+          success: true,
+          filename: key,
+          url: PUBLIC_BASE + key.split('/').map(encodeURIComponent).join('/')
+        }, 200, cors);
+      }
+
+      // ── POST /delete  { key }  (nur Kit-Dateien, nur Admin) ──────────
+      if (request.method === 'POST' && url.pathname === '/delete') {
+        const who = await requireAdmin(request, env);
+        if (!who) return json({ error: 'Nicht autorisiert' }, 401, cors);
+        const { key } = await request.json();
+        if (!key || !key.startsWith('kits/') || key.includes('..')) return json({ error: 'Nur Kit-Dateien duerfen geloescht werden' }, 400, cors);
+        await env.BEATS_BUCKET.delete(key);
+        return json({ success: true }, 200, cors);
+      }
+
+      // ── GET /list (wie v1) ──────────────────────────────────────────
+      if (request.method === 'GET' && url.pathname === '/list') {
+        const listed = await env.BEATS_BUCKET.list();
+        return json(listed.objects.map(o => ({ name: o.key, size: o.size, uploaded: o.uploaded })), 200, cors);
+      }
+
+      return new Response('Not found', { status: 404, headers: cors });
+    } catch (err) {
+      return json({ error: err.message }, 500, cors);
+    }
+  }
+};
+
+/* ───────── Helfer ───────── */
+function corsHeaders(request, env) {
+  const origin = request.headers.get('Origin') || '';
+  const allowed = (env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean);
+  const allow = allowed.length ? (allowed.includes(origin) ? origin : allowed[0]) : '*';
+  return {
+    'Access-Control-Allow-Origin': allow,
+    'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+    'Vary': 'Origin'
+  };
+}
+function json(obj, status, cors) {
+  return new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json', ...cors } });
+}
+function safeName(name) {
+  const base = name.replace(/[^\w.\- ]+/g, '_').replace(/\s+/g, '-').replace(/\.{2,}/g, '.').slice(0, 120);
+  return base || `file-${Date.now()}`;
+}
+function sniffImage(h) {
+  if (h[0] === 0xff && h[1] === 0xd8 && h[2] === 0xff) return 'image/jpeg';
+  if (h[0] === 0x89 && h[1] === 0x50 && h[2] === 0x4e && h[3] === 0x47) return 'image/png';
+  if (h[0] === 0x52 && h[1] === 0x49 && h[2] === 0x46 && h[3] === 0x46 && h[8] === 0x57 && h[9] === 0x45 && h[10] === 0x42 && h[11] === 0x50) return 'image/webp';
+  return null;
+}
+
+/* Firebase-ID-Token (RS256) pruefen und gegen ADMIN_EMAILS abgleichen */
+const JWK_URL = 'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
+async function requireAdmin(request, env) {
+  const auth = request.headers.get('Authorization') || '';
+  const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
+  if (!token || !env.FIREBASE_PROJECT_ID || !env.ADMIN_EMAILS) return null;
+  try {
+    const [h, p, s] = token.split('.');
+    const header = JSON.parse(b64urlText(h));
+    const payload = JSON.parse(b64urlText(p));
+    if (header.alg !== 'RS256') return null;
+    const jwks = await (await fetch(JWK_URL, { cf: { cacheTtl: 3600, cacheEverything: true } })).json();
+    const jwk = jwks.keys.find(k => k.kid === header.kid);
+    if (!jwk) return null;
+    const key = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+    const ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, b64urlBytes(s), new TextEncoder().encode(`${h}.${p}`));
+    if (!ok) return null;
+    const now = Math.floor(Date.now() / 1000);
+    if (payload.exp < now || payload.iat > now + 60) return null;
+    if (payload.aud !== env.FIREBASE_PROJECT_ID) return null;
+    if (payload.iss !== `https://securetoken.google.com/${env.FIREBASE_PROJECT_ID}`) return null;
+    const admins = env.ADMIN_EMAILS.split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+    if (!payload.email || payload.email_verified === false || !admins.includes(payload.email.toLowerCase())) return null;
+    return payload.email;
+  } catch (e) { return null; }
+}
+function b64urlBytes(s) {
+  s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '=';
+  const bin = atob(s); const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+function b64urlText(s) { return new TextDecoder().decode(b64urlBytes(s)); }

@@ -4,175 +4,233 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DEADSHOT BEATS</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="DEADSHOT BEATS — dark, heavy, hand-built beats. Listen, license, download. Sound kits coming soon.">
+<meta property="og:title" content="DEADSHOT BEATS">
+<meta property="og:description" content="Dark, heavy, hand-built beats. Listen, license, download.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101010'/%3E%3Cpath d='M16 6l10 10-10 10L6 16z' fill='%23A96848'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="shop.css">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 
-<nav>
-  <a href="#" class="nav-logo">DEAD<span>SHOT</span> BEATS</a>
-  <ul class="nav-links">
-    <li><a href="#beats">Beats</a></li>
-    <li><a href="#licenses">Licenses</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#contact" class="nav-cta">Contact</a></li>
-  </ul>
-</nav>
+<div class="preview-bar" id="preview-bar" hidden>Preview — checkout and contact form are disabled here</div>
 
-<section class="hero" id="home">
-  <div class="hero-tag">Official Beat Store</div>
-  <h1>DEAD<span>SHOT</span><br>BEATS</h1>
-  <p class="hero-sub">Premium beats engineered for artists who don't miss. Every track is a precision strike — dark, hard, uncompromising.</p>
-  <div class="hero-actions">
-    <a href="#beats" class="btn-primary">Browse Beats</a>
-    <a href="#licenses" class="btn-secondary">View Licenses</a>
-  </div>
-  <div class="hero-stats">
-    <div><div class="stat-num" id="hero-beat-count">—</div><div class="stat-label">Beats Available</div></div>
-    <div><div class="stat-num">4</div><div class="stat-label">License Types</div></div>
-    <div><div class="stat-num">24H</div><div class="stat-label">Delivery</div></div>
-  </div>
-  <div class="crosshair"><div class="crosshair-circle"></div></div>
-</section>
+<div class="ticker mono" aria-hidden="true"><div class="ticker-track">
+  <span>Dark by nature</span><span>Bold by design</span><span>Carbon / Copper</span><span>Precision in every strike</span>
+  <span>Dark by nature</span><span>Bold by design</span><span>Carbon / Copper</span><span>Precision in every strike</span>
+  <span>Dark by nature</span><span>Bold by design</span><span>Carbon / Copper</span><span>Precision in every strike</span>
+  <span>Dark by nature</span><span>Bold by design</span><span>Carbon / Copper</span><span>Precision in every strike</span>
+</div></div>
 
-<section id="beats">
-  <div class="section-header">
-    <div class="section-title">BEATS</div>
-    <div class="section-line"></div>
-    <div class="section-count" id="beats-shown">— TRACKS</div>
-  </div>
-  <div class="filters">
-    <button class="filter-btn active" data-filter="all">All</button>
-    <button class="filter-btn" data-filter="trap">Trap</button>
-    <button class="filter-btn" data-filter="drill">Drill</button>
-    <button class="filter-btn" data-filter="boom bap">Boom Bap</button>
-    <button class="filter-btn" data-filter="dark">Dark</button>
-    <button class="filter-btn" data-filter="melodic">Melodic</button>
-  </div>
-  <div class="beat-list" id="beat-list">
-    <div style="padding:40px;text-align:center;color:var(--grey);font-family:'Barlow Condensed',sans-serif;letter-spacing:2px;">LOADING BEATS...</div>
-  </div>
-</section>
+<header>
+  <a href="#home" class="wordmark" aria-label="DEADSHOT Beats"><i></i>DEADSHOT</a>
+  <nav aria-label="Main navigation"><ul>
+    <li><a href="#beats">Beats</a></li><li><a href="#kits">Sound Kits</a></li><li><a href="#licenses">Licenses</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li>
+  </ul></nav>
+  <a href="#beats" class="hdr-cta" data-copy>Hear the beats</a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><b></b><b></b><b></b></button>
+</header>
+<div class="mnav" id="mnav">
+  <a href="#beats">Beats <small>01</small></a><a href="#kits">Sound Kits <small>02</small></a><a href="#licenses">Licenses <small>03</small></a><a href="#about">About <small>04</small></a><a href="#contact">Contact <small>05</small></a>
+</div>
 
-<section class="licenses" id="licenses">
-  <div class="section-header">
-    <div class="section-title">LICENSES</div>
-    <div class="section-line"></div>
-  </div>
-  <p style="color:var(--grey);font-size:14px;max-width:560px;line-height:1.7;">Choose the license that fits your project. Prices shown are starting prices — select a beat to see the exact price.</p>
-  <div class="license-grid" id="license-grid">
-    <div style="grid-column:1/-1;padding:40px;text-align:center;color:var(--grey);font-family:'Barlow Condensed',sans-serif;letter-spacing:2px;">LOADING...</div>
-  </div>
-</section>
+<main id="home">
 
-<section id="about">
-  <div class="about">
-    <div class="about-visual">
-      <div class="about-img-placeholder">DS</div>
-      <div class="about-accent"></div>
+<div class="hero">
+  <div class="hero-l">
+    <div class="eyebrow mono" data-copy>Independent beat label</div>
+    <h1 class="h1" data-copy><span class="l1">Dead</span><span class="l2">Shot</span></h1>
+    <div class="hero-copy">
+      <p data-copy><strong>One shot. No filler.</strong> Dark, heavy beats built by hand for artists who want a sound of their own, not a template. Press play and hear it for yourself.</p>
+      <div class="cta-row">
+        <a href="#beats" class="btn btn-fill" data-copy>Hear the beats <svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 5h14M10 1l4 4-4 4"/></svg></a>
+        <a href="#kits" class="btn btn-line" data-copy>Sound kits</a>
+      </div>
     </div>
-    <div class="about-content">
-      <div class="about-tag">The Producer</div>
-      <h2>DEAD<span style="color:var(--red)">SHOT</span><br>BEATS</h2>
-      <p>Precision is not an option — it's the standard. Every beat is crafted with the goal of delivering a distinctive sound that takes artists to the next level.</p>
-      <p>From dark trap bangers to melodic cinematic beats — the sound is versatile but always with an unmistakable edge.</p>
-      <p style="color:var(--grey2)">Custom beats, mixing, features — just reach out.</p>
-      <div style="margin-top:36px;display:flex;gap:12px;flex-wrap:wrap;">
-        <a href="#beats" class="btn-primary">Listen to Beats</a>
-        <a href="#contact" class="btn-secondary">Request Custom Beat</a>
+  </div>
+  <div class="hero-r" aria-hidden="true">
+    <div class="unit">
+      <div class="u-top mono"><b>DS<span>—</span>01</b><span>Precision<br>Unit</span></div>
+      <div class="screen">
+        <div class="row mono"><span>Now armed</span><span id="unit-bpm">— BPM</span></div>
+        <div class="wave" id="heroWave"></div>
+      </div>
+      <div class="knobs">
+        <div class="knob"><div class="k"></div><span class="mono">Drive</span></div>
+        <div class="knob"><div class="k big"></div><span class="mono">Level</span></div>
+        <div class="knob"><div class="k"></div><span class="mono">Tone</span></div>
+      </div>
+      <div class="u-bot"><div class="leds"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><span class="mono">Made in the dark</span></div>
+    </div>
+    <svg class="cross" viewBox="0 0 120 120" fill="none" stroke="#A96848" stroke-width="1"><circle cx="60" cy="60" r="30"/><circle cx="60" cy="60" r="3" fill="#A96848"/><path d="M60 0v44M60 76v44M0 60h44M76 60h44"/></svg>
+  </div>
+  <div class="stats mono">
+    <div><b id="hero-beat-count">—</b><span>Beats available</span></div>
+    <div><b>4</b><span>License types</span></div>
+    <div><b>24H</b><span>Delivery</span></div>
+    <div><b>WAV</b><span>Studio quality</span></div>
+  </div>
+</div>
+
+<!-- BEATS -->
+<section id="beats">
+  <div class="sec-head rv">
+    <span class="sec-no mono">01 / Store</span>
+    <h2 class="sec-title">Beat <em>Store</em></h2>
+    <p class="sec-note mono" data-copy>Press play. If it hits, license it.</p>
+  </div>
+  <div class="tabs rv" id="filters" role="tablist">
+    <button class="tab filter-btn on active" data-filter="all">All</button>
+    <button class="tab filter-btn" data-filter="trap">Trap</button>
+    <button class="tab filter-btn" data-filter="drill">Drill</button>
+    <button class="tab filter-btn" data-filter="boom bap">Boom Bap</button>
+    <button class="tab filter-btn" data-filter="dark">Dark</button>
+    <button class="tab filter-btn" data-filter="melodic">Melodic</button>
+    <span class="mono" id="beats-shown" style="margin-left:auto;align-self:center;color:var(--steel)">— TRACKS</span>
+  </div>
+  <div id="featureMount"></div>
+  <div class="grid" id="beat-list"><div class="loading">Loading beats...</div></div>
+  <div class="more" id="more-wrap"></div>
+</section>
+
+<!-- SOUND KITS -->
+<section class="kits" id="kits">
+  <div class="sec-head rv">
+    <span class="sec-no mono">02 / Producer products</span>
+    <h2 class="sec-title">Sound <em>Kits</em></h2>
+    <p class="sec-note mono" data-copy>The tools behind the sound.</p>
+  </div>
+  <div id="kits-mount">
+    <div class="soon">
+      <div class="box-stage" aria-hidden="true">
+        <div class="box"><div class="emb">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start"><div class="ring"><span>01</span></div><span class="mono" style="color:var(--steel)">Vol. 1</span></div>
+          <div><span class="mono" style="color:var(--copper)">Deadshot Audio</span><div class="foil-line"></div><h4>In<br>The<br>Works</h4><div class="mono" style="margin-top:12px;color:var(--steel)">Drums · Loops · One-Shots</div></div>
+        </div></div>
+      </div>
+      <div class="kit-info">
+        <span class="soon-badge mono">Coming soon</span>
+        <h3 class="sec-title" data-copy>First kit <em>loading</em></h3>
+        <p data-copy>Drums, loops and one-shots from the same sessions as the beats, packaged like products, not like a folder dump. The first kit is in the works.</p>
+        <div class="cta-row"><a href="#contact" class="btn btn-fill" data-copy>Tell me when it drops</a></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="contact-section" id="contact">
-  <div class="section-header">
-    <div class="section-title">CONTACT</div>
-    <div class="section-line"></div>
+<!-- LICENSES -->
+<section id="licenses">
+  <div class="sec-head rv">
+    <span class="sec-no mono">03 / Rights</span>
+    <h2 class="sec-title">Licen<em>ses</em></h2>
+    <p class="sec-note mono">Prices depend on the beat</p>
   </div>
-  <div class="contact-grid">
-    <div class="contact-info">
-      <h3>LET'S WORK</h3>
-      <p>Custom beats, exclusive deals, features, mixing & mastering — reach out anytime. Response within 24h guaranteed.</p>
+  <p class="lic-note" data-copy>Pick the license that fits your release. Prices shown are starting prices; the exact price appears when you choose a beat.</p>
+  <div class="lic-grid" id="license-grid"><div class="loading">Loading...</div></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-head rv">
+    <span class="sec-no mono">04 / Brand</span>
+    <h2 class="sec-title">The <em>Producer</em></h2>
+    <p class="sec-note mono">Dark. Precise. Independent.</p>
+  </div>
+  <div class="about">
+    <p class="manifesto rv" data-copy>No template. <span>No filler.</span> <em>One shot</em> — one sound.</p>
+    <div class="about-r rv">
+      <p data-copy>DEADSHOT is an independent beat label. Every track is built the way hardware is built: stripped down, heavy, finished down to the last detail.</p>
+      <p data-copy>From dark trap to melodic and cinematic, the range is wide, the edge is always the same. Need something made for you? Custom beats, mixing and features are one message away.</p>
+      <div class="pillars">
+        <div class="pillar"><span class="mono">01</span><b>Precision</b><span class="mono">Sound design</span></div>
+        <div class="pillar"><span class="mono">02</span><b>Weight</b><span class="mono">Low end</span></div>
+        <div class="pillar"><span class="mono">03</span><b>Character</b><span class="mono">Signature</span></div>
+      </div>
+      <div class="cta-row" style="margin-top:32px"><a href="#contact" class="btn btn-line" data-copy>Request a custom beat</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="border-top:1px solid var(--line)">
+  <div class="sec-head rv">
+    <span class="sec-no mono">05 / Contact</span>
+    <h2 class="sec-title">Get in <em>touch</em></h2>
+    <p class="sec-note mono">Reply within 24h</p>
+  </div>
+  <div class="contact">
+    <div>
+      <h3 data-copy>Let's<br>work.</h3>
+      <p data-copy>Custom beats, exclusive deals, features, mixing and mastering. Write to me; you get an answer within 24 hours.</p>
       <div class="contact-links">
-        <a href="https://instagram.com/deadshotbeats" class="contact-link" target="_blank">
-          <div class="contact-link-icon">IG</div>@deadshotbeats
-        </a>
-        <a href="https://www.youtube.com/@prod.deadshotbeats" class="contact-link" target="_blank">
-          <div class="contact-link-icon">YT</div>@prod.deadshotbeats
-        </a>
-        <a href="https://x.com/deadshotbeatz" class="contact-link" target="_blank">
-          <div class="contact-link-icon">X</div>@deadshotbeatz
-        </a>
-        <a href="https://www.tiktok.com/@deadshotbeaz" class="contact-link" target="_blank">
-          <div class="contact-link-icon">TT</div>@deadshotbeaz
-        </a>
-        <a href="mailto:Deadshotbeatz@outlook.com" class="contact-link">
-          <div class="contact-link-icon">✉</div>Deadshotbeatz@outlook.com
-        </a>
+        <a href="https://instagram.com/deadshotbeats" class="contact-link" target="_blank" rel="noopener"><b>IG</b>@deadshotbeats</a>
+        <a href="https://www.youtube.com/@prod.deadshotbeats" class="contact-link" target="_blank" rel="noopener"><b>YT</b>@prod.deadshotbeats</a>
+        <a href="https://x.com/deadshotbeatz" class="contact-link" target="_blank" rel="noopener"><b>X</b>@deadshotbeatz</a>
+        <a href="https://www.tiktok.com/@deadshotbeaz" class="contact-link" target="_blank" rel="noopener"><b>TT</b>@deadshotbeaz</a>
+        <a href="mailto:Deadshotbeatz@outlook.com" class="contact-link"><b>✉</b>Deadshotbeatz@outlook.com</a>
       </div>
     </div>
     <div class="contact-form">
       <div class="form-row">
-        <div class="form-group"><label>Name</label><input type="text" id="cf-name" placeholder="Your Name"></div>
-        <div class="form-group"><label>Email</label><input type="email" id="cf-email" placeholder="your@email.com"></div>
+        <div class="form-group"><label for="cf-name">Name</label><input type="text" id="cf-name" placeholder="Your name" autocomplete="name"></div>
+        <div class="form-group"><label for="cf-email">Email</label><input type="email" id="cf-email" placeholder="you@email.com" autocomplete="email"></div>
       </div>
       <div class="form-group">
-        <label>Subject</label>
+        <label for="cf-subject">Subject</label>
         <select id="cf-subject">
           <option value="">Please select...</option>
-          <option>Custom Beat</option><option>Exclusive Deal</option>
-          <option>Feature / Collab</option><option>Mixing & Mastering</option><option>Other</option>
+          <option>Custom Beat</option><option>Exclusive Deal</option><option>Feature / Collab</option><option>Mixing &amp; Mastering</option><option>Sound Kit Notification</option><option>Other</option>
         </select>
       </div>
-      <div class="form-group"><label>Message</label><textarea id="cf-message" placeholder="Describe your project..."></textarea></div>
-      <div class="form-feedback" id="form-feedback"></div>
-      <button class="send-btn" id="send-btn" onclick="sendContactForm()">Send Message →</button>
+      <div class="form-group"><label for="cf-message">Message</label><textarea id="cf-message" placeholder="Describe your project..."></textarea></div>
+      <div class="form-feedback" id="form-feedback" role="status"></div>
+      <button class="btn btn-fill send-btn" id="send-btn" onclick="sendContactForm()">Send message →</button>
     </div>
   </div>
 </section>
 
+</main>
+
 <footer>
-  <div class="footer-logo">DEAD<span>SHOT</span> BEATS</div>
-  <div class="footer-copy">© 2026 DeadshotBeats. All rights reserved.</div>
-  <div class="footer-links"><a href="#">Imprint</a><a href="#">Privacy</a><a href="#">Terms</a></div>
+  <div class="f-grid">
+    <div><div class="wordmark" style="margin-bottom:16px"><i></i>DEADSHOT</div><p data-copy>Beats and sound kits for artists and producers.</p></div>
+    <div><h5 class="mono">Store</h5><a href="#beats">Beats</a><a href="#kits">Sound Kits</a><a href="#licenses">Licenses</a></div>
+    <div><h5 class="mono">Social</h5><a href="https://instagram.com/deadshotbeats">Instagram</a><a href="https://www.youtube.com/@prod.deadshotbeats">YouTube</a><a href="https://x.com/deadshotbeatz">X</a><a href="https://www.tiktok.com/@deadshotbeaz">TikTok</a></div>
+    <div><h5 class="mono">Legal</h5><a href="#">Imprint</a><a href="#">Privacy</a><a href="#">Terms</a></div>
+  </div>
+  <div class="f-big" aria-hidden="true">Deadshot</div>
+  <div class="f-bar mono"><span>© 2026 DeadshotBeats. All rights reserved.</span><span>Dark by nature. Bold by design.</span></div>
 </footer>
 
-<div class="sticky-player" id="sticky-player">
-  <div class="player-info">
-    <div class="player-cover"><div class="player-cover-placeholder">DS</div></div>
-    <div><div class="player-beat-name" id="player-name">—</div><div class="player-beat-tag" id="player-tag">—</div></div>
+<!-- PLAYER (alle IDs wie bisher) -->
+<div class="dock" id="sticky-player" aria-label="Player">
+  <div class="dc">DS</div>
+  <div class="dn"><b id="player-name">—</b><span class="mono" id="player-tag">—</span></div>
+  <div class="dctl">
+    <button onclick="prevBeat()" aria-label="Previous"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+    <button class="dp" onclick="togglePlay()" aria-label="Play/Pause">
+      <svg id="play-svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      <svg id="pause-svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+    </button>
+    <button onclick="nextBeat()" aria-label="Next"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
   </div>
-  <div class="player-controls">
-    <div class="player-buttons">
-      <button class="ctrl-btn" onclick="prevBeat()"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
-      <button class="ctrl-btn main-play" onclick="togglePlay()">
-        <svg id="play-svg" width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
-        <svg id="pause-svg" width="14" height="14" viewBox="0 0 24 24" fill="white" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-      </button>
-      <button class="ctrl-btn" onclick="nextBeat()"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
-    </div>
-    <div class="progress-container">
-      <span class="time-label" id="current-time">0:00</span>
-      <div class="progress-bar" id="progress-bar" onclick="seekAudio(event)"><div class="progress-fill" id="progress-fill"></div></div>
-      <span class="time-label" id="total-time">0:00</span>
-    </div>
-  </div>
-  <div class="player-volume">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--grey)"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
-    <input type="range" class="volume-slider" id="vol" min="0" max="1" step="0.01" value="0.8" oninput="setVolume(this.value)">
-  </div>
+  <span class="tl" id="current-time">0:00</span>
+  <div class="bar" id="progress-bar" onclick="seekAudio(event)"><i id="progress-fill"></i></div>
+  <span class="tl" id="total-time">0:00</span>
+  <input type="range" class="vol" id="vol" min="0" max="1" step="0.01" value="0.8" oninput="setVolume(this.value)" aria-label="Volume">
 </div>
 
+<!-- LICENSE / CHECKOUT MODAL (Checkout-Logik unveraendert) -->
 <div class="modal-overlay" id="modal" onclick="if(event.target===this)this.classList.remove('open')">
   <div class="modal">
-    <button class="modal-close" onclick="document.getElementById('modal').classList.remove('open')">✕</button>
-    <div class="modal-title">CHOOSE LICENSE</div>
+    <button class="modal-close" onclick="document.getElementById('modal').classList.remove('open')" aria-label="Close">✕</button>
+    <div class="modal-title">Choose license</div>
     <div class="modal-beat-name" id="modal-beat-name"></div>
     <div class="license-options" id="modal-options"></div>
-    <button class="modal-checkout-btn" id="checkout-btn" onclick="proceedCheckout()">Proceed to Checkout →</button>
-    <div class="modal-note">🔒 Secure payment via Stripe · Instant download after purchase</div>
+    <button class="modal-checkout-btn" id="checkout-btn" onclick="proceedCheckout()">Proceed to checkout →</button>
+    <div class="modal-note">Secure payment via Stripe · Download link by email after purchase</div>
   </div>
 </div>
 
@@ -180,7 +238,7 @@
 
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
-import { getFirestore, collection, getDocs, query, orderBy } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+import { getFirestore, collection, getDocs, query, orderBy, where } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 
 const firebaseConfig = {
   apiKey:"AIzaSyB8P57XfDSlGkVrn3hTkKdB4YpfT435CYU",
@@ -190,261 +248,287 @@ const firebaseConfig = {
   messagingSenderId:"252096563375",
   appId:"1:252096563375:web:58193b52e325147f592c5a"
 };
-
 const app = initializeApp(firebaseConfig);
 const db  = getFirestore(app);
 const BASE = 'https://pub-3a53df11fb5549bd97511bdef51a3c33.r2.dev/';
 
-const MULT = { mp3:1.0, wav:2.0, trackout:3.4, exclusive:17.2 };
-function calcPrices(base) {
-  return {
-    mp3:       Math.round(base * MULT.mp3),
-    wav:       Math.round(base * MULT.wav),
-    trackout:  Math.round(base * MULT.trackout),
-    exclusive: Math.round(base * MULT.exclusive),
-  };
-}
+/* Echte Bestellungen/Mails nur auf der Live-Domain. Preview, lokal und file:// sind gesperrt. */
+const IS_LIVE = ['deadshotbeats.com','www.deadshotbeats.com'].includes(location.hostname);
+if (!IS_LIVE) document.getElementById('preview-bar').hidden = false;
+if (/[?&]texts=1/.test(location.search)) document.body.classList.add('show-texts');
 
-let beats=[], licenses=[], currentBeat=null, isPlaying=false, currentFilter='all', selectedLicense='mp3', currentBeatForModal=null;
+const MULT = { mp3:1.0, wav:2.0, trackout:3.4, exclusive:17.2 };
+const calcPrices = base => ({
+  mp3: Math.round(base*MULT.mp3), wav: Math.round(base*MULT.wav),
+  trackout: Math.round(base*MULT.trackout), exclusive: Math.round(base*MULT.exclusive)
+});
+const PLAY  = '<path d="M8 5v14l11-7z"/>';
+const PAUSE = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let beats=[], licenses=[], currentBeat=null, isPlaying=false, currentFilter='all', selectedLicense='mp3', currentBeatForModal=null, showAll=false, featId=null;
+const PAGE = 9;
 const audio = document.getElementById('audio-player');
 
-audio.addEventListener('timeupdate',()=>{
-  if(!audio.duration)return;
-  document.getElementById('progress-fill').style.width=(audio.currentTime/audio.duration*100)+'%';
-  document.getElementById('current-time').textContent=fmt(audio.currentTime);
-});
-audio.addEventListener('loadedmetadata',()=>{document.getElementById('total-time').textContent=fmt(audio.duration);});
-audio.addEventListener('ended',()=>nextBeat());
-audio.addEventListener('play', ()=>{isPlaying=true; updatePlayBtn(true); renderBeats(currentFilter);});
-audio.addEventListener('pause',()=>{isPlaying=false;updatePlayBtn(false);renderBeats(currentFilter);});
+const fmt = s => isNaN(s) ? '0:00' : Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const bars = (n, seed) => Array.from({length:n}, (_,i) => Math.round((Math.abs(Math.sin(i*.55+seed)*Math.sin(i*.17+seed*2))*.8+.2)*100));
 
-function fmt(s){if(isNaN(s))return'0:00';return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
+/* generiertes Cover (es gibt keine Cover-Dateien in den Beat-Daten) */
+function cover(b, sm) {
+  const s = Number(b.id) || 1;
+  const a = (s*47)%180, x = (s*29)%100, y = (s*53)%100;
+  return `<div class="cover ${sm?'sm':''}" style="--a:${a}deg;--x:${x}%;--y:${y}%">
+    <div class="foilbar"></div>
+    <div class="mk mono"><span>DS-${String(s).padStart(3,'0')}</span><span>${esc(b.key||'')}</span></div>
+    <div class="bpm">${b.bpm>0?b.bpm:'DS'}</div></div>`;
+}
+const chips = b => [
+  b.bpm>0 ? `<span class="chip c">${b.bpm} BPM</span>` : '',
+  b.key ? `<span class="chip">Key ${esc(b.key)}</span>` : '',
+  b.genre ? `<span class="chip">${esc(b.genre)}</span>` : ''
+].join('');
+const shareIcon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 16c-.8 0-1.5.3-2 .8l-7.1-4.1c0-.2.1-.5.1-.7s0-.5-.1-.7L16 7.2c.5.5 1.2.8 2 .8 1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3c0 .2 0 .5.1.7L8 9.8C7.5 9.3 6.8 9 6 9c-1.7 0-3 1.3-3 3s1.3 3 3 3c.8 0 1.5-.3 2-.8l7.1 4.1c0 .2-.1.5-.1.7 0 1.6 1.3 2.9 2.9 2.9s2.9-1.3 2.9-2.9-1.3-2.9-2.9-2.9z"/></svg>';
 
-function renderBeats(filter){
-  const filtered=filter==='all'?beats:beats.filter(b=>(b.genre||'').toLowerCase()===filter);
-  document.getElementById('beats-shown').textContent=filtered.length+' TRACKS';
-  document.getElementById('beat-list').innerHTML=filtered.length===0
-    ?'<div style="padding:40px;text-align:center;color:var(--grey);font-family:\'Barlow Condensed\',sans-serif;letter-spacing:2px;">NO BEATS IN THIS GENRE YET</div>'
-    :filtered.map((b,i)=>{
-      const p=calcPrices(b.price||29);
-      return`<div class="beat-row ${currentBeat?.id===b.id?'playing':''}" onclick="window._playBeat(${b.id})">
-        <div class="beat-num">${currentBeat?.id===b.id?'<div class="eq-bars"><div class="eq-bar" style="height:8px"></div><div class="eq-bar" style="height:12px"></div><div class="eq-bar" style="height:6px"></div></div>':(i+1)}</div>
-        <div class="beat-cover"><div class="beat-cover-placeholder">DS</div>
-          <div class="play-overlay">${currentBeat?.id===b.id&&isPlaying?'<div class="pause-icon"><div class="pause-bar"></div><div class="pause-bar"></div></div>':'<div class="play-icon"></div>'}</div>
-        </div>
-        <div class="beat-info">
-          <div class="beat-name">${b.name}</div>
-          <div class="beat-meta">
-            <span class="beat-tag">${b.genre||''}</span>
-            ${b.bpm>0?`<span>${b.bpm} BPM</span>`:''}
-            ${b.key?`<span>${b.key}</span>`:''}
-          </div>
-        </div>
-        <div class="beat-price">${p.mp3}<span>€</span></div>
-        <div class="beat-actions">
-          <button class="share-btn" onclick="window._shareBeat(event,${b.id})" title="Copy link or share"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 16c-.8 0-1.5.3-2 .8l-7.1-4.1c0-.2.1-.5.1-.7s0-.5-.1-.7L16 7.2c.5.5 1.2.8 2 .8 1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3c0 .2 0 .5.1.7L8 9.8C7.5 9.3 6.8 9 6 9c-1.7 0-3 1.3-3 3s1.3 3 3 3c.8 0 1.5-.3 2-.8l7.1 4.1c0 .2-.1.4-.1.7 0 1.6 1.3 2.9 2.9 2.9s2.9-1.3 2.9-2.9S19.6 16 18 16z"/></svg></button>
-          <button class="buy-btn" onclick="window._openBuyModal(event,${b.id})">Buy</button>
-        </div>
-      </div>`;
-    }).join('');
+const filtered = () => currentFilter==='all' ? beats : beats.filter(b => (b.genre||'').toLowerCase()===currentFilter);
+
+function renderFeature() {
+  const L = filtered();
+  const b = L.find(x => x.id===featId) || (currentBeat && L.find(x => x.id===currentBeat.id)) || L[0];
+  const mount = document.getElementById('featureMount');
+  if (!b) { mount.innerHTML=''; return; }
+  featId = b.id;
+  const on = isPlaying && currentBeat?.id===b.id;
+  const wave = bars(72, b.id);
+  const p = calcPrices(b.price||29);
+  mount.innerHTML = `<article class="feature">${cover(b)}
+    <div class="feature-body">
+      <div>
+        <div class="f-top mono"><span>Featured beat</span><span>${String(L.indexOf(b)+1).padStart(2,'0')} / ${String(L.length).padStart(2,'0')}</span></div>
+        <h3 class="f-name">${esc(b.name)}</h3><div class="chips">${chips(b)}</div>
+      </div>
+      <div class="bigwave" id="bigwave" role="slider" aria-label="Position">${wave.map(h=>`<i style="height:${h}%"></i>`).join('')}</div>
+      <div class="f-ctl">
+        <button class="play" id="fPlay" aria-label="${on?'Pause':'Play'}"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">${on?PAUSE:PLAY}</svg></button>
+        <span class="f-time mono" id="fTime">0:00 / —</span>
+      </div>
+      <div class="f-bottom">
+        <div class="price">${p.mp3}<small>EUR · from</small></div>
+        <div class="buy"><button class="share" id="fShare" aria-label="Share">${shareIcon}</button><button class="btn btn-fill" id="fBuy">License this beat</button></div>
+      </div></div></article>`;
+  document.getElementById('fPlay').onclick = () => window._playBeat(b.id);
+  document.getElementById('fBuy').onclick  = e => window._openBuyModal(e, b.id);
+  document.getElementById('fShare').onclick = e => window._shareBeat(e, b.id);
+  document.getElementById('bigwave').onclick = e => {
+    if (currentBeat?.id!==b.id) { window._playBeat(b.id); return; }
+    if (!audio.duration) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    audio.currentTime = (e.clientX-r.left)/r.width*audio.duration;
+  };
+  syncProgress();
 }
 
-window._playBeat=function(id){
-  const b=beats.find(x=>x.id===id);if(!b)return;
-  if(currentBeat?.id===id){window._togglePlay();return;}
-  currentBeat=b;audio.src=BASE+b.file;audio.volume=document.getElementById('vol').value;audio.play();
-  document.getElementById('player-name').textContent=b.name;
-  document.getElementById('player-tag').textContent=(b.genre||'')+(b.bpm>0?' · '+b.bpm+' BPM':'')+(b.key?' · '+b.key:'');
+function renderBeats(filter) {
+  if (filter) currentFilter = filter;
+  const L = filtered();
+  document.getElementById('beats-shown').textContent = L.length+' TRACKS';
+  renderFeature();
+  const rest = L.filter(b => b.id!==featId);
+  const list = showAll ? rest : rest.slice(0, PAGE);
+  document.getElementById('beat-list').innerHTML = !L.length
+    ? '<div class="empty mono">No beats in this genre yet</div>'
+    : list.map(b => {
+      const on = isPlaying && currentBeat?.id===b.id;
+      const p = calcPrices(b.price||29);
+      return `<article class="card ${on?'playing':''}" onclick="window._playBeat(${b.id})">
+        <div style="position:relative">${cover(b,true)}<span class="cp" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">${on?PAUSE:PLAY}</svg></span></div>
+        <div class="card-b"><div class="card-n">${esc(b.name)}</div><div class="chips">${chips(b)}</div>
+          <div class="card-f"><div class="price">${p.mp3}<small>EUR</small></div>
+            <div class="card-act"><button class="share" onclick="window._shareBeat(event,${b.id})" aria-label="Share ${esc(b.name)}">${shareIcon}</button>
+            <button class="mini" onclick="window._openBuyModal(event,${b.id})">Buy</button></div></div></div></article>`;
+    }).join('');
+  const more = document.getElementById('more-wrap');
+  more.innerHTML = rest.length>PAGE ? `<button class="btn btn-line" id="moreBtn">${showAll?'Show fewer':'Show all '+L.length+' beats'}</button>` : '';
+  const mb = document.getElementById('moreBtn'); if (mb) mb.onclick = () => { showAll=!showAll; renderBeats(); };
+}
+
+function syncProgress() {
+  const r = audio.duration ? audio.currentTime/audio.duration : 0;
+  document.getElementById('progress-fill').style.width = (r*100)+'%';
+  document.getElementById('current-time').textContent = fmt(audio.currentTime);
+  const bw = document.getElementById('bigwave');
+  if (bw && currentBeat?.id===featId) {
+    const n = bw.children.length;
+    [...bw.children].forEach((e,i) => e.classList.toggle('played', i/n < r));
+    const ft = document.getElementById('fTime'); if (ft) ft.textContent = fmt(audio.currentTime)+' / '+fmt(audio.duration);
+  }
+}
+audio.addEventListener('timeupdate', syncProgress);
+audio.addEventListener('loadedmetadata', () => { document.getElementById('total-time').textContent = fmt(audio.duration); syncProgress(); });
+audio.addEventListener('ended', () => nextBeat());
+audio.addEventListener('play',  () => { isPlaying=true;  updatePlayBtn(true);  renderBeats(); });
+audio.addEventListener('pause', () => { isPlaying=false; updatePlayBtn(false); renderBeats(); });
+function updatePlayBtn(p) { document.getElementById('play-svg').style.display = p?'none':'block'; document.getElementById('pause-svg').style.display = p?'block':'none'; }
+
+window._playBeat = function(id) {
+  const b = beats.find(x => x.id===id); if (!b) return;
+  if (currentBeat?.id===id) { window._togglePlay(); return; }
+  currentBeat = b; featId = id;
+  audio.src = BASE + b.file; audio.volume = document.getElementById('vol').value; audio.play();
+  document.getElementById('player-name').textContent = b.name;
+  document.getElementById('player-tag').textContent = (b.genre||'')+(b.bpm>0?' · '+b.bpm+' BPM':'')+(b.key?' · '+b.key:'');
   document.getElementById('sticky-player').classList.add('visible');
-  renderBeats(currentFilter);
+  renderBeats();
 };
-window._togglePlay=()=>{if(!currentBeat)return;audio.paused?audio.play():audio.pause();};
-window.togglePlay=window._togglePlay;
-window.nextBeat=()=>{if(!beats.length)return;const i=beats.findIndex(b=>b.id===currentBeat?.id);window._playBeat(beats[(i+1)%beats.length].id);};
-window.prevBeat=()=>{if(!beats.length)return;const i=beats.findIndex(b=>b.id===currentBeat?.id);window._playBeat(beats[(i-1+beats.length)%beats.length].id);};
-window.seekAudio=e=>{if(!audio.duration)return;audio.currentTime=(e.offsetX/document.getElementById('progress-bar').offsetWidth)*audio.duration;};
-window.setVolume=v=>{audio.volume=v;};
-function updatePlayBtn(p){document.getElementById('play-svg').style.display=p?'none':'block';document.getElementById('pause-svg').style.display=p?'block':'none';}
+window._togglePlay = () => { if (!currentBeat) return; audio.paused ? audio.play() : audio.pause(); };
+window.togglePlay = window._togglePlay;
+window.nextBeat = () => { if (!beats.length) return; const i = beats.findIndex(b => b.id===currentBeat?.id); window._playBeat(beats[(i+1)%beats.length].id); };
+window.prevBeat = () => { if (!beats.length) return; const i = beats.findIndex(b => b.id===currentBeat?.id); window._playBeat(beats[(i-1+beats.length)%beats.length].id); };
+window.seekAudio = e => { if (!audio.duration) return; const r = e.currentTarget.getBoundingClientRect(); audio.currentTime = (e.clientX-r.left)/r.width*audio.duration; };
+window.setVolume = v => { audio.volume = v; };
 
-document.querySelectorAll('.filter-btn').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');currentFilter=btn.dataset.filter;renderBeats(currentFilter);
-  });
-});
+document.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('on','active'));
+  btn.classList.add('on','active'); featId = null; showAll = false; renderBeats(btn.dataset.filter);
+}));
 
-window._openBuyModal=function(e,id){
+/* ---------- Kauf-Modal (Logik wie bisher) ---------- */
+window._openBuyModal = function(e, id) {
   e.stopPropagation();
-  currentBeatForModal=beats.find(b=>b.id===id);if(!currentBeatForModal)return;
-  const b=currentBeatForModal;
-  const p=calcPrices(b.price||29);
-  document.getElementById('modal-beat-name').textContent=b.name;
-  selectedLicense='mp3';
-
-  const hasWav=!!b.wavFile;
-  const hasTrackout=!!b.trackoutFile;
-  const hasAll=hasWav&&hasTrackout;
-
-  const defs=[
-    {key:'mp3',      name:'MP3 LEASE', desc:'MP3 320kbps · up to 100k Streams',    available:true},
-    {key:'wav',      name:'WAV LEASE', desc:'WAV + MP3 · up to 500k Streams',       available:hasWav},
-    {key:'trackout', name:'TRACKOUT',  desc:'All Stems · Unlimited Streams',         available:hasTrackout},
+  currentBeatForModal = beats.find(b => b.id===id); if (!currentBeatForModal) return;
+  const b = currentBeatForModal, p = calcPrices(b.price||29);
+  document.getElementById('modal-beat-name').textContent = b.name;
+  selectedLicense = 'mp3';
+  const hasWav = !!b.wavFile, hasTrackout = !!b.trackoutFile, hasAll = hasWav && hasTrackout;
+  const defs = [
+    {key:'mp3',      name:'MP3 LEASE', desc:'MP3 320kbps · up to 100k Streams',   available:true},
+    {key:'wav',      name:'WAV LEASE', desc:'WAV + MP3 · up to 500k Streams',      available:hasWav},
+    {key:'trackout', name:'TRACKOUT',  desc:'All Stems · Unlimited Streams',        available:hasTrackout},
     {key:'exclusive',name:'EXCLUSIVE', desc:'100% Exclusive Rights · Beat removed', available:hasAll},
   ];
-
-  document.getElementById('modal-options').innerHTML=defs.map(l=>{
-    if(l.available){
-      return '<div class="license-option '+(l.key==="mp3"?"selected":"")+'" data-license="'+l.key+'" onclick="window._selectLicense(this)"><div><div class="license-option-name">'+l.name+'</div><div class="license-option-desc">'+l.desc+'</div></div><div class="license-option-price">'+p[l.key]+'\u20ac'+(l.key==="exclusive"?"+":"")+'</div></div>';
-    }else{
-      return '<div class="license-option" style="opacity:0.35;cursor:not-allowed;" title="Coming soon for this beat"><div><div class="license-option-name">'+l.name+'</div><div class="license-option-desc">'+l.desc+' · Coming soon</div></div><div class="license-option-price" style="color:var(--grey);">'+p[l.key]+'\u20ac'+(l.key==="exclusive"?"+":"")+'</div></div>';
-    }
-  }).join('');
+  document.getElementById('modal-options').innerHTML = defs.map(l => l.available
+    ? `<div class="license-option ${l.key==='mp3'?'selected':''}" data-license="${l.key}" onclick="window._selectLicense(this)"><div><div class="license-option-name">${l.name}</div><div class="license-option-desc">${l.desc}</div></div><div class="license-option-price">${p[l.key]}€${l.key==='exclusive'?'+':''}</div></div>`
+    : `<div class="license-option" style="opacity:.35;cursor:not-allowed;" title="Coming soon for this beat"><div><div class="license-option-name">${l.name}</div><div class="license-option-desc">${l.desc} · Coming soon</div></div><div class="license-option-price" style="color:var(--steel);">${p[l.key]}€${l.key==='exclusive'?'+':''}</div></div>`
+  ).join('');
   document.getElementById('modal').classList.add('open');
 };
-window._selectLicense=function(el){
-  document.querySelectorAll('.license-option').forEach(o=>o.classList.remove('selected'));
-  el.classList.add('selected');selectedLicense=el.dataset.license;
+window._selectLicense = function(el) {
+  document.querySelectorAll('.license-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected'); selectedLicense = el.dataset.license;
 };
-
-window.proceedCheckout=async function(){
-  if(!currentBeatForModal)return;
-  const p=calcPrices(currentBeatForModal.price||29);
-  const btn=document.getElementById('checkout-btn');
-  btn.disabled=true;btn.innerHTML='<span class="checkout-spinner"></span>Loading...';
-  try{
-    const res=await fetch('/api/create-checkout',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({beatName:currentBeatForModal.name,beatId:currentBeatForModal.id,license:selectedLicense,price:p[selectedLicense]})});
-    const data=await res.json();
-    if(data.url){window.location.href=data.url;}
-    else{throw new Error(data.error||'Unknown error');}
-  }catch(err){
-    btn.disabled=false;btn.innerHTML='Proceed to Checkout →';alert('Error: '+err.message);
+window.proceedCheckout = async function() {
+  if (!currentBeatForModal) return;
+  if (!IS_LIVE) { alert('Preview: checkout is disabled here, so no real order can be placed.'); return; }
+  const p = calcPrices(currentBeatForModal.price||29);
+  const btn = document.getElementById('checkout-btn');
+  btn.disabled = true; btn.innerHTML = '<span class="checkout-spinner"></span>Loading...';
+  try {
+    const res = await fetch('/api/create-checkout', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({beatName:currentBeatForModal.name, beatId:currentBeatForModal.id, license:selectedLicense, price:p[selectedLicense]})});
+    const data = await res.json();
+    if (data.url) window.location.href = data.url; else throw new Error(data.error||'Unknown error');
+  } catch(err) {
+    btn.disabled = false; btn.innerHTML = 'Proceed to checkout →'; alert('Error: '+err.message);
   }
 };
 
-window.sendContactForm=async function(){
-  const name=document.getElementById('cf-name').value.trim();
-  const email=document.getElementById('cf-email').value.trim();
-  const subject=document.getElementById('cf-subject').value;
-  const message=document.getElementById('cf-message').value.trim();
-  const fb=document.getElementById('form-feedback');
-  const btn=document.getElementById('send-btn');
-  if(!name||!email||!subject||!message){
-    fb.textContent='Please fill in all fields.';fb.className='form-feedback error';fb.style.display='block';return;
-  }
-  btn.disabled=true;btn.textContent='Sending...';fb.style.display='none';
-  try{
-    const res=await fetch('https://lively-wood-2e7c.deadshotbeatz.workers.dev',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({name,email,subject,message})});
-    if(res.ok){
-      fb.textContent='✓ Message sent! I\'ll get back to you within 24h.';fb.className='form-feedback success';fb.style.display='block';
-      ['cf-name','cf-email','cf-message'].forEach(id=>{document.getElementById(id).value='';});
-      document.getElementById('cf-subject').value='';
-    }else{const d=await res.json();throw new Error(d.error||'Send failed');}
-  }catch(err){
-    fb.textContent='Error: '+err.message+'. Email us at Deadshotbeatz@outlook.com';
-    fb.className='form-feedback error';fb.style.display='block';
-  }
-  btn.disabled=false;btn.textContent='Send Message →';
+/* ---------- Kontaktformular (unveraendert, nur live aktiv) ---------- */
+window.sendContactForm = async function() {
+  const name = document.getElementById('cf-name').value.trim(), email = document.getElementById('cf-email').value.trim();
+  const subject = document.getElementById('cf-subject').value, message = document.getElementById('cf-message').value.trim();
+  const fb = document.getElementById('form-feedback'), btn = document.getElementById('send-btn');
+  if (!name||!email||!subject||!message) { fb.textContent='Please fill in all fields.'; fb.className='form-feedback error'; fb.style.display='block'; return; }
+  if (!IS_LIVE) { fb.textContent='Preview: the contact form is disabled here, nothing was sent.'; fb.className='form-feedback error'; fb.style.display='block'; return; }
+  btn.disabled = true; btn.textContent = 'Sending...'; fb.style.display='none';
+  try {
+    const res = await fetch('https://lively-wood-2e7c.deadshotbeatz.workers.dev', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({name,email,subject,message})});
+    if (res.ok) {
+      fb.textContent = "✓ Message sent! I'll get back to you within 24h."; fb.className='form-feedback success'; fb.style.display='block';
+      ['cf-name','cf-email','cf-message'].forEach(id => { document.getElementById(id).value=''; }); document.getElementById('cf-subject').value='';
+    } else { const d = await res.json(); throw new Error(d.error||'Send failed'); }
+  } catch(err) { fb.textContent='Error: '+err.message+'. Email us at Deadshotbeatz@outlook.com'; fb.className='form-feedback error'; fb.style.display='block'; }
+  btn.disabled = false; btn.textContent = 'Send message →';
 };
 
-const LIC_FEATURES={
-  mp3:     {f:['MP3 High Quality (320kbps)','Up to 100,000 Streams','Music videos allowed','Non-profit performances'],d:['WAV File','Trackout Stems','Exclusive Rights']},
-  wav:     {f:['WAV + MP3 (Studio Quality)','Up to 500,000 Streams','Music videos allowed','Commercial performances','Radio broadcasts'],d:['Trackout Stems','Exclusive Rights']},
-  trackout:{f:['All Stems / Individual Tracks','WAV + MP3 included','Unlimited Streams','Full commercial use','TV & Film Sync','Free to edit'],d:['Exclusive Rights']},
-  exclusive:{f:['100% Exclusive Rights','Beat removed from store','All stems & file formats','Full commercial use','Label deals possible','Price negotiable'],d:[]},
+/* ---------- Teilen (unveraendert) ---------- */
+window._shareBeat = async function(e, id) {
+  e.stopPropagation();
+  const b = beats.find(x => x.id===id);
+  const data = {title:'DEADSHOT BEATS - '+(b?b.name:'Beat'), text:'Check out this beat by DEADSHOT BEATS!', url: location.origin+location.pathname+'#beats?beat='+id};
+  const btn = e.currentTarget;
+  try {
+    if (navigator.share) await navigator.share(data);
+    else { await navigator.clipboard.writeText(data.url); const o = btn.innerHTML; btn.style.color='var(--copper)'; btn.innerHTML='✓'; setTimeout(()=>{btn.style.color='';btn.innerHTML=o;},2000); }
+  } catch(err) {
+    const t = document.createElement('textarea'); t.value = data.url; document.body.appendChild(t); t.select();
+    try { document.execCommand('copy'); } catch(_) {} document.body.removeChild(t);
+  }
 };
 
-function renderLicenses(list){
-  const minBase=beats.length?Math.min(...beats.map(b=>b.price||29)):29;
-  const minP=calcPrices(minBase);
-  document.getElementById('license-grid').innerHTML=list.map(l=>{
-    const def=LIC_FEATURES[l.id]||{f:[],d:[]};
-    const feats=(Array.isArray(l.features)?l.features:(l.features||'').split('\n').filter(x=>x)).length
-      ?(Array.isArray(l.features)?l.features:(l.features||'').split('\n').filter(x=>x)):def.f;
-    const disab=(Array.isArray(l.disabled)?l.disabled:(l.disabled||'').split('\n').filter(x=>x)).length
-      ?(Array.isArray(l.disabled)?l.disabled:(l.disabled||'').split('\n').filter(x=>x)):def.d;
-    const from=minP[l.id]||29;
-    return`<div class="license-card ${l.featured?'featured':''}">
-      ${l.featured?'<div class="license-badge">Popular</div>':''}
-      <div class="license-type">${l.type}</div>
-      <div class="license-name">${l.name}</div>
-      <div class="license-from-label">Starting price</div>
-      <div class="license-from-price">${from}<span>€${l.id==='exclusive'?'+':''}</span></div>
-      <div class="license-divider"></div>
-      <ul class="license-features">
-        ${feats.map(f=>`<li>${f}</li>`).join('')}
-        ${disab.map(f=>`<li class="disabled">${f}</li>`).join('')}
-      </ul>
-      ${l.inquire
-        ?`<button class="btn-secondary" style="width:100%;text-align:center;" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Inquire →</button>`
-        :`<button class="btn-primary" style="width:100%;text-align:center;" onclick="document.getElementById('beats').scrollIntoView({behavior:'smooth'})">Select a Beat →</button>`}
-    </div>`;
-  }).join('');
-}
-
-const DEFAULT_LICENSES=[
+/* ---------- Lizenzen ---------- */
+const DEFAULT_LICENSES = [
   {id:'mp3',order:1,type:'Basic',name:'MP3 LEASE',featured:false,inquire:false,features:[],disabled:[]},
   {id:'wav',order:2,type:'Standard',name:'WAV LEASE',featured:true,inquire:false,features:[],disabled:[]},
   {id:'trackout',order:3,type:'Premium',name:'TRACKOUT',featured:false,inquire:false,features:[],disabled:[]},
   {id:'exclusive',order:4,type:'One-Time',name:'EXCLUSIVE',featured:false,inquire:true,features:[],disabled:[]},
 ];
-
-window._shareBeat = async function(e, id) {
-  e.stopPropagation();
-  const b = beats.find(x => x.id === id);
-  const shareData = {
-    title: 'DEADSHOT BEATS - ' + (b ? b.name : 'Beat'),
-    text: 'Check out this beat by DEADSHOT BEATS!',
-    url: window.location.origin + window.location.pathname + '#beats?beat=' + id
-  };
-
-  const btn = e.currentTarget;
-
-  try {
-    if (navigator.share) {
-      await navigator.share(shareData);
-    } else {
-      await navigator.clipboard.writeText(shareData.url);
-      const originalInner = btn.innerHTML;
-      btn.style.borderColor = '#22a022';
-      btn.style.color = '#22a022';
-      btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>';
-      
-      setTimeout(() => {
-        btn.style.borderColor = '';
-        btn.style.color = '';
-        btn.innerHTML = originalInner;
-      }, 2000);
-    }
-  } catch (err) {
-    const textArea = document.createElement("textarea");
-    textArea.value = shareData.url;
-    document.body.appendChild(textArea);
-    textArea.select();
-    try {
-      document.execCommand('copy');
-      btn.style.borderColor = '#22a022';
-      setTimeout(() => { btn.style.borderColor = ''; }, 2000);
-    } catch (e) {}
-    document.body.removeChild(textArea);
-  }
+const LIC_FEATURES = {
+  mp3:{f:['MP3 High Quality (320kbps)','Up to 100,000 Streams','Music videos allowed','Non-profit performances'],d:['WAV File','Trackout Stems','Exclusive Rights']},
+  wav:{f:['WAV + MP3 (Studio Quality)','Up to 500,000 Streams','Music videos allowed','Commercial performances','Radio broadcasts'],d:['Trackout Stems','Exclusive Rights']},
+  trackout:{f:['All Stems / Individual Tracks','WAV + MP3 included','Unlimited Streams','Full commercial use','TV & Film Sync','Free to edit'],d:['Exclusive Rights']},
+  exclusive:{f:['100% Exclusive Rights','Beat removed from store','All stems & file formats','Full commercial use','Label deals possible','Price negotiable'],d:[]},
 };
+const toList = v => Array.isArray(v) ? v : (v||'').split('\n').filter(x => x);
+function renderLicenses(list) {
+  const minP = calcPrices(beats.length ? Math.min(...beats.map(b => b.price||29)) : 29);
+  document.getElementById('license-grid').innerHTML = list.map(l => {
+    const def = LIC_FEATURES[l.id] || {f:[],d:[]};
+    const feats = toList(l.features).length ? toList(l.features) : def.f;
+    const disab = toList(l.disabled).length ? toList(l.disabled) : def.d;
+    const from = minP[l.id] || 29;
+    return `<div class="lc ${l.featured?'hot':''}">${l.featured?'<span class="tag mono">Popular</span>':''}
+      <span class="mono" style="color:var(--copper)">${esc(l.type)}</span><h3>${esc(l.name)}</h3>
+      <div class="from">${from}<small>EUR${l.id==='exclusive'?'+':''} from</small></div>
+      <ul>${feats.map(f=>`<li>${esc(f)}</li>`).join('')}${disab.map(f=>`<li class="no">${esc(f)}</li>`).join('')}</ul>
+      ${l.inquire ? `<a href="#contact" class="btn btn-line">Inquire →</a>` : `<a href="#beats" class="btn ${l.featured?'btn-fill':'btn-line'}">Select a beat →</a>`}</div>`;
+  }).join('');
+}
 
-async function loadAll(){
-  try{
-    const snap=await getDocs(query(collection(db,'beats'),orderBy('id')));
-    beats=snap.docs.map(d=>d.data());
-  }catch(e){console.error('Beats error:',e);}
-  document.getElementById('hero-beat-count').textContent=beats.length||'—';
+/* ---------- Sound Kits: nur veroeffentlichte Kits aus Firestore ('soundkits'), sonst Coming-Soon ---------- */
+async function loadKits() {
+  try {
+    const snap = await getDocs(query(collection(db,'soundkits'), where('status','==','published')));
+    const kits = snap.docs.map(d => ({id:d.id, ...d.data()}));
+    if (!kits.length) return; // Coming-Soon-Zustand bleibt
+    document.getElementById('kits-mount').innerHTML = `<div class="kit-cards">${kits.map(k => `
+      <article class="kit-card"><div class="kit-cover" ${k.coverUrl?`style="background-image:url('${esc(k.coverUrl)}')"`:''}>${k.coverUrl?'':'DS'}</div>
+        <div class="kit-body"><div class="chips">${k.sampleCount?`<span class="chip c">${esc(k.sampleCount)} samples</span>`:''}${(k.categories||[]).map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div>
+          <h3>${esc(k.name)}</h3><p>${esc(k.description||'')}</p>
+          <div class="kit-foot"><div class="price">${esc(k.price)}<small>EUR</small></div><button class="btn btn-line" disabled title="Kit checkout is being prepared">Checkout soon</button></div></div></article>`).join('')}</div>`;
+  } catch(e) { /* keine Berechtigung/kein Netz: Coming-Soon bleibt sichtbar */ }
+}
+
+async function loadAll() {
+  try { const snap = await getDocs(query(collection(db,'beats'), orderBy('id'))); beats = snap.docs.map(d => d.data()); }
+  catch(e) { console.error('Beats error:', e); document.getElementById('beat-list').innerHTML = '<div class="empty mono">Beats could not be loaded</div>'; }
+  document.getElementById('hero-beat-count').textContent = beats.length || '—';
+  if (beats[0]) document.getElementById('unit-bpm').textContent = (beats[0].bpm>0 ? beats[0].bpm : '—')+' BPM';
   renderBeats('all');
-  try{
-    const snap=await getDocs(collection(db,'licenses'));
-    licenses=snap.empty?DEFAULT_LICENSES:snap.docs.map(d=>d.data()).sort((a,b)=>(a.order||0)-(b.order||0));
-  }catch(e){licenses=DEFAULT_LICENSES;}
+  try { const snap = await getDocs(collection(db,'licenses')); licenses = snap.empty ? DEFAULT_LICENSES : snap.docs.map(d => d.data()).sort((a,b)=>(a.order||0)-(b.order||0)); }
+  catch(e) { licenses = DEFAULT_LICENSES; }
   renderLicenses(licenses);
+  loadKits();
 }
 loadAll();
+
+/* ---------- UI ---------- */
+const hw = document.getElementById('heroWave');
+hw.innerHTML = bars(34,3).map(h=>`<i style="height:${h}%"></i>`).join('');
+setInterval(() => { [...hw.children].forEach(e => { e.classList.toggle('on', Math.random()>.82); if (isPlaying || Math.random()>.7) e.style.height=(20+Math.random()*80)+'%'; }); }, 900);
+const bg = document.getElementById('burger'), mn = document.getElementById('mnav');
+bg.onclick = () => { const o = mn.classList.toggle('open'); bg.classList.toggle('open',o); bg.setAttribute('aria-expanded',o); };
+mn.onclick = e => { if (e.target.closest('a')) { mn.classList.remove('open'); bg.classList.remove('open'); } };
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
 </script>
 </body>
 </html>
