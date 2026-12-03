@@ -1,0 +1,3 @@
+/* Shared design tokens + reset for all pages */
+:root{--red:#e01a1a;--red-dark:#a01010;--red-glow:rgba(224,26,26,0.3);--black:#080808;--black2:#111111;--black3:#1a1a1a;--black4:#222222;--white:#f0f0f0;--grey:#888;--grey2:#555;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
