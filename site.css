@@ -136,6 +136,8 @@ section{padding:clamp(72px,10vw,140px) var(--pad)}
   radial-gradient(120% 90% at var(--x,80%) var(--y,0%),rgba(169,104,72,.35),transparent 60%),
   linear-gradient(180deg,#2c2723,#181513)}
 .cover .bpm{position:absolute;left:-.04em;bottom:-.14em;font-family:var(--display);font-weight:900;font-size:clamp(120px,15vw,230px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(233,224,210,.35)}
+.cover .logo,.kit-cover .logo{position:absolute;left:50%;top:50%;width:78%;max-width:340px;aspect-ratio:1;object-fit:cover;transform:translate(-50%,-48%);mix-blend-mode:screen;opacity:.92;pointer-events:none;border-radius:2px;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 58%,transparent 74%);mask-image:radial-gradient(circle at 50% 50%,#000 58%,transparent 74%)}
+.cover.sm .logo{width:70%}
 .cover .mk{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;opacity:.8}
 .cover .foilbar{position:absolute;top:0;right:22%;width:3px;height:46%;background:var(--foil)}
 .cover.sm .bpm{font-size:clamp(90px,9vw,128px)}

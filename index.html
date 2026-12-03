@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="google-site-verification" content="uzLyQz_9nIho6muRckZcOvv7wFUUpPaU2R6leAfBBqo" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DEADSHOT BEATS</title>
-<meta name="google-site-verification" content="uzLyQz_9nIho6muRckZcOvv7wFUUpPaU2R6leAfBBqo" />
 <meta name="description" content="DEADSHOT BEATS — dark, heavy, hand-built beats. Listen, license, download. Sound kits coming soon.">
 <meta property="og:title" content="DEADSHOT BEATS">
 <meta property="og:description" content="Dark, heavy, hand-built beats. Listen, license, download.">
@@ -284,7 +284,7 @@ function cover(b, sm) {
   return `<div class="cover ${sm?'sm':''}" style="--a:${a}deg;--x:${x}%;--y:${y}%">
     <div class="foilbar"></div>
     <div class="mk mono"><span>DS-${String(s).padStart(3,'0')}</span><span>${esc(b.key||'')}</span></div>
-    <div class="bpm">${b.bpm>0?b.bpm:'DS'}</div></div>`;
+    <img class="logo" src="logo-cover.jpg" alt="" loading="lazy" decoding="async"></div>`;
 }
 const chips = b => [
   b.bpm>0 ? `<span class="chip c">${b.bpm} BPM</span>` : '',
@@ -504,7 +504,7 @@ async function loadKits() {
     const kits = snap.docs.map(d => ({id:d.id, ...d.data()}));
     if (!kits.length) return; // Coming-Soon-Zustand bleibt
     document.getElementById('kits-mount').innerHTML = `<div class="kit-cards">${kits.map(k => `
-      <article class="kit-card"><div class="kit-cover" ${k.coverUrl?`style="background-image:url('${esc(k.coverUrl)}')"`:''}>${k.coverUrl?'':'DS'}</div>
+      <article class="kit-card"><div class="kit-cover" ${k.coverUrl?`style="background-image:url('${esc(k.coverUrl)}')"`:''}>${k.coverUrl?'':'<img class="logo" src="logo-cover.jpg" alt="" loading="lazy">'}</div>
         <div class="kit-body"><div class="chips">${k.sampleCount?`<span class="chip c">${esc(k.sampleCount)} samples</span>`:''}${(k.categories||[]).map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div>
           <h3>${esc(k.name)}</h3><p>${esc(k.description||'')}</p>
           <div class="kit-foot"><div class="price">${esc(k.price)}<small>EUR</small></div><button class="btn btn-line" disabled title="Kit checkout is being prepared">Checkout soon</button></div></div></article>`).join('')}</div>`;
